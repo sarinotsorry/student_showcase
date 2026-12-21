@@ -1,0 +1,19 @@
+PUTTING IT ONLINE
+Upload index.html, projects.csv and the files folder together into one folder on the department web server.
+
+ADDING A PROJECT
+1. Put the thumbnail image and any documents, posters or slides in the files folder.
+2. Open projects.csv in Excel or Google Sheets and add one row per project.
+   - title is required. Add at least one link so the thumbnail opens something.
+   - Separate several authors, degrees or keywords with commas inside the cell.
+   - For a file in the files folder, type its path, such as files/smith-poster.pdf
+   - For a website, paste the full address starting with https://
+   - Names of files are case sensitive on many servers.
+3. Save as "CSV UTF-8" (Excel) or download as .csv (Google Sheets). Keep the name projects.csv.
+4. Upload projects.csv and any new files to the server, replacing the old projects.csv.
+
+Delete the two Sample rows before going live.
+
+WHO CAN CHANGE IT
+The page has no upload or edit buttons. Only people who can edit files on the web server can change it.
+Everything in this folder is public once online, so keep private files out of it.

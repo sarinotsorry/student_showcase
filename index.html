@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project showcase</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* layout: title band, then filter rail beside a grid of project thumbnails */
+:root{--bg:#f3f5f4;--card:#ffffff;--ink:#14211f;--muted:#56655f;--line:#d5ddda;--accent:#0b6b5d;--on-accent:#ffffff;--soft:#e1efeb;--danger:#a3321f;
+--display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;--body:"Source Sans 3",ui-sans-serif,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1716;--card:#17211f;--ink:#e7efec;--muted:#9bada7;--line:#2b3a36;--accent:#62c7b3;--on-accent:#08201b;--soft:#1d332e;--danger:#f08d7a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1716;--card:#17211f;--ink:#e7efec;--muted:#9bada7;--line:#2b3a36;--accent:#62c7b3;--on-accent:#08201b;--soft:#1d332e;--danger:#f08d7a;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body)}
+.wrap{max-width:1120px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(2rem,6vw,3.2rem);font-weight:800;letter-spacing:-.02em}
+header{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;padding-bottom:20px;border-bottom:3px solid var(--ink)}
+header p{margin:8px 0 0;color:var(--muted);max-width:56ch}
+button,input,select,textarea{font:inherit;color:inherit}
+input,textarea,select{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%;min-width:0}
+button{cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 14px;font-weight:600}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:32px;margin-top:24px}
+aside{display:flex;flex-direction:column;gap:14px;align-self:start}
+details{border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-family:var(--display);font-weight:600}
+.opts{max-height:220px;overflow:auto;padding:6px 2px}
+.opts label{display:flex;gap:8px;align-items:baseline;padding:2px 0}
+.opts input{width:auto;accent-color:var(--accent)}
+.opts span{color:var(--muted);margin-left:auto;font-variant-numeric:tabular-nums}
+.status{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;color:var(--muted)}
+.chip{padding:2px 10px;border-radius:99px;background:var(--soft);border:0;font-weight:400;color:var(--ink);font-size:14px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:18px;align-items:start}
+#list>.empty{grid-column:1/-1}
+article{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;overflow-wrap:anywhere;min-width:0}
+.open{display:block;color:inherit;text-decoration:none}
+a.open:hover{background:var(--soft)}
+a.open:focus-visible{outline-offset:-3px}
+.thumb{aspect-ratio:4/3;background:var(--soft);display:grid;place-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb span{font:800 3rem var(--display);color:var(--accent)}
+.info{padding:12px 14px 0}
+article h3{font-size:1.15rem}
+.by{margin:4px 0 0;color:var(--muted);font-size:15px}
+.more{padding:0 14px 14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+a.res{color:var(--accent);font-weight:600;font-size:15px}
+.sample{font-size:13px;font-weight:600;color:var(--danger)}
+.empty{border:2px dashed var(--line);border-radius:8px;padding:32px 20px;text-align:center;color:var(--muted)}
+.empty .row{justify-content:center}
+dialog{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;width:min(560px,calc(100% - 24px));max-height:90%;padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+form{display:flex;flex-direction:column;gap:12px}
+form label{display:flex;flex-direction:column;gap:4px;font-weight:600}
+form small{font-weight:400;color:var(--muted)}
+.error{color:var(--danger);margin:0}
+.link{background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;font-weight:400}
+@media (max-width:720px){.layout{grid-template-columns:minmax(0,1fr);gap:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>Project showcase</h1>
+    <p>Browse websites, documents, posters and presentations by keyword, degree affiliation or author.</p>
+  </div>
+</header>
+<div class="layout">
+  <aside aria-label="Filters">
+    <input id="q" type="search" placeholder="Search projects" aria-label="Search projects">
+    <div id="filters"></div>
+  </aside>
+  <main>
+    <div class="status" id="status" aria-live="polite"></div>
+    <div id="list"><div class="empty">Loading projects…</div></div>
+  </main>
+</div>
+</div>
+
+<script>
+const TYPES = [["website","Website"],["document","Document"],["poster","Poster"],["presentation","Presentation"]];
+const GROUPS = [["keywords","Keywords"],["degrees","Degree affiliation"],["authors","Author"],["types","Material type"]];
+const $ = id => document.getElementById(id);
+const selected = Object.fromEntries(GROUPS.map(g => [g[0], new Set()]));
+let projects = [], state = "loading";
+
+function el(tag, props, ...kids) {
+  const n = Object.assign(document.createElement(tag), props || {});
+  n.append(...kids.filter(Boolean));
+  return n;
+}
+const split = s => [...new Map(s.split(",").map(x => x.trim()).filter(Boolean).map(x => [x.toLowerCase(), x])).values()];
+const arr = v => Array.isArray(v) ? v.filter(x => typeof x === "string") : [];
+// Allows https links and files in this folder, such as files/poster.pdf
+const safeUrl = u => typeof u === "string" && u !== "" && !u.startsWith("//") && (u.startsWith("https://") || !/^[a-z][a-z0-9+.-]*:/i.test(u));
+const values = (p, key) => key === "types" ? TYPES.filter(t => safeUrl(p.links?.[t[0]])).map(t => t[1]) : arr(p[key]);
+const shown = () => projects;
+
+function matches(p, skip) {
+  const q = $("q").value.trim().toLowerCase();
+  const text = [p.title, p.desc, ...arr(p.authors), ...arr(p.degrees), ...arr(p.keywords)].join(" ").toLowerCase();
+  if (q && !text.includes(q)) return false;
+  return GROUPS.every(([key]) => key === skip || !selected[key].size ||
+    values(p, key).some(v => selected[key].has(v.toLowerCase())));
+}
+
+function renderFilters() {
+  const box = $("filters");
+  const open = new Set([...box.querySelectorAll("details[open]")].map(d => d.dataset.key));
+  const first = !box.children.length;
+  const focused = document.activeElement?.dataset?.opt;
+  box.replaceChildren(...GROUPS.map(([key, label]) => {
+    const names = new Map();
+    shown().forEach(p => values(p, key).forEach(v => names.set(v.toLowerCase(), v)));
+    selected[key].forEach(v => { if (!names.has(v)) selected[key].delete(v); });
+    const opts = [...names].sort((a, b) => a[1].localeCompare(b[1])).map(([low, name]) => {
+      const count = shown().filter(p => matches(p, key) && values(p, key).some(v => v.toLowerCase() === low)).length;
+      const input = el("input", {type:"checkbox", checked:selected[key].has(low)});
+      input.dataset.opt = key + ":" + low;
+      input.onchange = () => { input.checked ? selected[key].add(low) : selected[key].delete(low); render(); };
+      return el("label", null, input, name, el("span", {textContent:count}));
+    });
+    const d = el("details", {open: first ? key !== "types" : open.has(key)},
+      el("summary", {textContent:label}),
+      el("div", {className:"opts"}, ...(opts.length ? opts : [el("span", {textContent:"Nothing to filter yet"})])));
+    d.dataset.key = key;
+    return d;
+  }));
+  if (focused) [...box.querySelectorAll("input")].find(i => i.dataset.opt === focused)?.focus();
+}
+
+function card(p) {
+  const have = TYPES.filter(t => safeUrl(p.links?.[t[0]]));
+  const link = ([k], props, ...kids) => el("a", {href:p.links[k], target:"_blank", rel:"noopener noreferrer", ...props}, ...kids);
+  const chips = arr(p.keywords).map(k => {
+    const b = el("button", {className:"chip", type:"button", textContent:k, title:"Filter by " + k});
+    b.onclick = () => { selected.keywords.add(k.toLowerCase()); render(); };
+    return b;
+  });
+  const by = [arr(p.authors).join(", "), arr(p.degrees).join(", ")].filter(Boolean).join(" · ");
+  const title = String(p.title || "Untitled");
+  const initials = title.split(/\s+/).slice(0, 2).map(w => w[0] || "").join("").toUpperCase();
+  const thumb = el("div", {className:"thumb"}, safeUrl(p.thumb)
+    ? el("img", {src:p.thumb, alt:"", loading:"lazy"})
+    : el("span", {textContent:initials, ariaHidden:"true"}));
+  const info = el("div", {className:"info"},
+    el("h3", {textContent:title}),
+    by && el("p", {className:"by", textContent:by}));
+  const main = have.length ? link(have[0], {className:"open", title:"Open " + have[0][1].toLowerCase()}, thumb, info)
+    : el("div", {className:"open"}, thumb, info);
+  return el("article", null, main,
+    el("div", {className:"more"},
+      have.length > 1 && el("div", {className:"row"}, ...have.slice(1).map(t => link(t, {className:"res", textContent:t[1] + " ↗"}))),
+      el("div", {className:"row"}, ...chips)));
+}
+
+function emptyState(message, buttons) {
+  return el("div", {className:"empty"}, el("div", {textContent:message}), el("div", {className:"row"}, ...buttons));
+}
+function button(text, fn) { const b = el("button", {type:"button", textContent:text}); b.onclick = fn; return b; }
+
+function render() {
+  if (state === "loading") return;
+  renderFilters();
+  const all = shown(), hits = all.filter(p => matches(p));
+  const active = GROUPS.flatMap(([key]) => [...selected[key]].map(v => {
+    const name = all.flatMap(p => values(p, key)).find(x => x.toLowerCase() === v) || v;
+    return button(name + " ×", () => { selected[key].delete(v); render(); });
+  }));
+  active.forEach(b => b.className = "chip");
+  const filtering = active.length || $("q").value.trim();
+  const clear = () => { $("q").value = ""; Object.values(selected).forEach(s => s.clear()); render(); };
+  $("status").replaceChildren(el("span", {textContent: all.length ? hits.length + " of " + all.length + " projects" : ""}), ...active,
+    ...(filtering ? [button("Clear filters", clear)] : []));
+  let body;
+  if (hits.length) body = hits.map(card);
+  else if (all.length) body = [emptyState("No projects match these filters.", [button("Clear filters", clear)])];
+  else body = [emptyState(state === "error" ? "Projects didn't load. Check that projects.csv is in the same folder as this page." : "No projects yet. Check back soon.",
+    location.protocol === "file:" ? [picker()] : [])];
+  $("list").replaceChildren(...body);
+}
+
+// Reads CSV as saved by Excel or Google Sheets, including quoted commas and line breaks
+function parseCsv(text) {
+  const rows = [[]];
+  let cell = "", quoted = false;
+  text = text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c !== '"') cell += c;
+      else if (text[i + 1] === '"') { cell += '"'; i++; }
+      else quoted = false;
+    } else if (c === '"' && !cell) quoted = true;
+    else if (c === ",") { rows[rows.length - 1].push(cell); cell = ""; }
+    else if (c === "\n") { rows[rows.length - 1].push(cell); cell = ""; rows.push([]); }
+    else cell += c;
+  }
+  rows[rows.length - 1].push(cell);
+  return rows.filter(r => r.some(v => v.trim()));
+}
+
+function load(text) {
+  const [head, ...rows] = parseCsv(text);
+  const names = (head || []).map(h => h.trim().toLowerCase());
+  projects = rows.map(r => {
+    const v = Object.fromEntries(names.map((n, i) => [n, (r[i] || "").trim()]));
+    const list = s => [...new Map((s || "").split(/[;,]/).map(x => x.trim()).filter(Boolean).map(x => [x.toLowerCase(), x])).values()];
+    return {title:v.title, authors:list(v.authors), degrees:list(v.degrees), keywords:list(v.keywords), thumb:v.thumbnail,
+      links:Object.fromEntries(TYPES.map(([k]) => [k, v[k]]))};
+  }).filter(p => p.title);
+  state = "ready";
+  render();
+}
+
+// Browsers block reading files when the page is opened from your own computer, so offer a file chooser there
+function picker() {
+  const input = el("input", {type:"file", accept:".csv"});
+  input.onchange = async () => load(await input.files[0].text());
+  return el("label", null, "Previewing on your computer? Choose projects.csv ", input);
+}
+
+$("q").oninput = render;
+fetch("projects.csv", {cache:"no-cache"})
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+  .then(load)
+  .catch(() => { state = "error"; render(); });
+</script>
+</body>
+</html>
