@@ -1,1 +1,0 @@
-Put thumbnail images, documents, posters and slides in this folder.
