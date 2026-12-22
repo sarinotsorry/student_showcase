@@ -86,7 +86,7 @@ form small{font-weight:400;color:var(--muted)}
 
 <script>
 const TYPES = [["website","Website"],["document","Document"],["poster","Poster"],["presentation","Presentation"]];
-const GROUPS = [["keywords","Keywords"],["degrees","Degree affiliation"],["authors","Author"],["types","Material type"],["advisor","Advisor"],["year","Year"],["certificate","Certificate"],["course","Course"]];
+const GROUPS = [["keywords","Keywords"],["degrees","Degree affiliation"],["authors","Author"],["advisor","Advisor"],["year","Year"],["certificate","Certificate"],["course","Course"]];
 const $ = id => document.getElementById(id);
 const selected = Object.fromEntries(GROUPS.map(g => [g[0], new Set()]));
 let projects = [], state = "loading";
