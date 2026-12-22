@@ -213,7 +213,7 @@ function load(text) {
   projects = rows.map(r => {
     const v = Object.fromEntries(names.map((n, i) => [n, (r[i] || "").trim()]));
     const list = s => [...new Map((s || "").split(/[;,]/).map(x => x.trim()).filter(Boolean).map(x => [x.toLowerCase(), x])).values()];
-    return {title:v.title, authors:list(v.authors), degrees:list(v.degrees), keywords:list(v.keywords), advisor:list(v.advisor), year:list(v.year), certificate:list(v.certificate), course:list(v.course) thumb:v.thumbnail,
+    return {title:v.title, authors:list(v.authors), degrees:list(v.degrees), keywords:list(v.keywords), advisor:list(v.advisor), year:list(v.year), certificate:list(v.certificate), course:list(v.course), thumb:v.thumbnail,
       links:Object.fromEntries(TYPES.map(([k]) => [k, v[k]]))};
   }).filter(p => p.title);
   state = "ready";
