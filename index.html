@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Project showcase</title>
+<title>Student Climate Projects</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap">
 <style>
 /* layout: title band, then filter rail beside a grid of project thumbnails */
@@ -62,7 +62,7 @@ form small{font-weight:400;color:var(--muted)}
 @media (max-width:720px){.layout{grid-template-columns:minmax(0,1fr);gap:20px}}
 
 /* gallery look */
-.wrap{max-width:1280px;padding-block:40px 72px}
+.wrap{max-width:1280px;padding-block:40px 0}
 header{display:block;border:0;padding:0;background:var(--soft)}
 .banner-in{max-width:1280px;margin:0 auto;padding-block:64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .logo{display:block;max-height:56px;margin-bottom:20px}
@@ -84,15 +84,30 @@ article h3{font-size:1.25rem}
 /* earthy header, no photo */
 .banner{background:linear-gradient(120deg,#2f5e47,#2f506b);color:#fff}
 .banner p{color:#fff}
+#filter-toggle{display:none}
+footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;color:var(--muted)}
+footer p{margin:0 0 6px}
+footer a{color:var(--accent)}
+@media (max-width:720px){#filter-toggle{display:block}#filters:not(.show){display:none}}
+#featured{margin-bottom:32px}
+.feature{display:grid;grid-template-columns:minmax(0,45%) minmax(0,1fr);min-height:320px}
+.feature .thumb{aspect-ratio:auto;position:relative;min-height:240px}
+.feature .thumb img{position:absolute;inset:0}
+.feature-text{padding:28px;align-self:center;min-width:0}
+.feature-label{font-weight:600;color:var(--accent)}
+article .feature-text h2{font-size:clamp(1.4rem,3vw,2rem);margin-top:8px}
+.feature-text .desc{-webkit-line-clamp:4;line-clamp:4;margin-top:14px}
+.feature-text a.go{display:inline-block;margin-top:18px;background:var(--accent);color:var(--on-accent);padding:8px 16px;border-radius:6px;font-weight:600;text-decoration:none}
+.feature-nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end;margin-top:10px;color:var(--muted)}
+article.feature:hover,article.feature:focus-within{transform:none}
+@media (max-width:900px){.feature{grid-template-columns:minmax(0,1fr)}.feature .thumb{aspect-ratio:4/3;min-height:0}}
 </style>
 </head>
 <body>
 <header class="banner">
   <div class="banner-in">
-    <!-- optional logo: add files/logo.png -->
-    <img class="logo" src="files/logo.png" alt="Columbia Climate School" onerror="this.remove()">
-    <h1>Project showcase</h1>
-    <p>These projects are a collection of work and research students affiliated with the Columbia Climate School. The projects themselves can be searched by author, degree affiliation, keywords, advisor, year, certificate affiliation, or course. </p>
+    <h1>Student Climate Projects</h1>
+    <p>An independent collection of student work and research. Not an official Columbia University or Columbia Climate School website. Projects can be searched by author, degree affiliation, keywords, advisor, year, certificate affiliation, or course.</p>
   </div>
 </header>
 <div class="wrap">
@@ -100,16 +115,37 @@ article h3{font-size:1.25rem}
 <div class="layout">
   <aside aria-label="Filters">
     <input id="q" type="search" placeholder="Search projects" aria-label="Search projects">
+    <button type="button" id="filter-toggle" aria-expanded="false" aria-controls="filters">Show filters</button>
     <div id="filters"></div>
   </aside>
   <main>
     <div class="status" id="status" aria-live="polite"></div>
+    <section id="featured" aria-label="Featured projects" hidden>
+      <div id="feature-card"></div>
+      <div class="feature-nav" id="feature-nav">
+        <button type="button" id="feature-prev">Previous</button>
+        <span id="feature-count"></span>
+        <button type="button" id="feature-next">Next</button>
+        <button type="button" id="feature-pause">Pause</button>
+      </div>
+    </section>
     <div id="list"><div class="empty">Loading projects…</div></div>
   </main>
 </div>
 </div>
 
+<div class="wrap" style="padding-block:0 40px">
+<footer>
+  <p id="contact" hidden></p>
+  <p id="submit-info" hidden></p>
+</footer>
+</div>
+
 <script>
+// FOOTER: type your details between the quotes. A line stays hidden while its quotes are empty.
+const CONTACT_EMAIL = "s.lucille.blakeley@columbia.edu";
+const HOW_TO_SUBMIT = "Please send your project to s.lucille.blakeley@columbia.edu with your name, a short description of your work, your degree and certificate affiliation, and your advisor and/or the course in which you completed this work. Your work can be a website, presentation, document/report, or poster.";
+
 const TYPES = [["website","Website"],["document","Document"],["poster","Poster"],["presentation","Presentation"]];
 const GROUPS = [["keywords","Keywords"],["degrees","Degree affiliation"],["authors","Author"],["advisor","Advisor"],["year","Year"],["certificate","Certificate"],["course","Course"]];
 const $ = id => document.getElementById(id);
@@ -145,7 +181,7 @@ function renderFilters() {
     const names = new Map();
     shown().forEach(p => values(p, key).forEach(v => names.set(v.toLowerCase(), v)));
     selected[key].forEach(v => { if (!names.has(v)) selected[key].delete(v); });
-    const opts = [...names].sort((a, b) => a[1].localeCompare(b[1])).map(([low, name]) => {
+    const opts = [...names].sort((a, b) => key === "year" ? b[1].localeCompare(a[1], undefined, {numeric:true}) : a[1].localeCompare(b[1])).map(([low, name]) => {
       const count = shown().filter(p => matches(p, key) && values(p, key).some(v => v.toLowerCase() === low)).length;
       const input = el("input", {type:"checkbox", checked:selected[key].has(low)});
       input.dataset.opt = key + ":" + low;
@@ -187,14 +223,75 @@ function card(p) {
       el("div", {className:"row"}, ...chips)));
 }
 
+// Rotates through the 5 newest projects. Hidden while someone is searching or filtering.
+const FEATURE_SECONDS = 7;
+let featureIndex = 0, featurePaused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function renderFeatured() {
+  const newest = projects.slice(0, 5);
+  const filtering = $("q").value.trim() || Object.values(selected).some(s => s.size);
+  $("featured").hidden = !newest.length || !!filtering;
+  if (!newest.length) return;
+  featureIndex = (featureIndex + newest.length) % newest.length;
+  const p = newest[featureIndex];
+  const main = TYPES.find(t => safeUrl(p.links?.[t[0]]));
+  const title = String(p.title);
+  const initials = title.split(/\s+/).slice(0, 2).map(w => w[0] || "").join("").toUpperCase();
+  const fallback = () => el("span", {textContent:initials, ariaHidden:"true"});
+  const by = [arr(p.authors).join(", "), arr(p.degrees).join(", ")].filter(Boolean).join(" · ");
+  $("feature-card").replaceChildren(el("article", {className:"feature"},
+    el("div", {className:"thumb"}, safeUrl(p.thumb)
+      ? el("img", {src:p.thumb, alt:"", onerror() { this.replaceWith(fallback()); }})
+      : fallback()),
+    el("div", {className:"feature-text"},
+      el("div", {className:"feature-label", textContent:"Featured project"}),
+      el("h2", {textContent:title}),
+      by && el("p", {className:"by", textContent:by}),
+      p.desc && el("p", {className:"desc", textContent:p.desc}),
+      main && el("a", {className:"go", href:p.links[main[0]], target:"_blank", rel:"noopener noreferrer", textContent:"View " + main[1].toLowerCase()}))));
+  $("feature-nav").hidden = newest.length < 2;
+  $("feature-count").textContent = (featureIndex + 1) + " of " + newest.length;
+  $("feature-pause").textContent = featurePaused ? "Play" : "Pause";
+}
+function step(by) { featureIndex += by; renderFeatured(); }
+$("feature-prev").onclick = () => step(-1);
+$("feature-next").onclick = () => step(1);
+$("feature-pause").onclick = () => { featurePaused = !featurePaused; renderFeatured(); };
+setInterval(() => {
+  // Waits while a visitor is pointing at or tabbing through the card
+  if (!featurePaused && !$("featured").hidden && !document.hidden && !$("featured").matches(":hover") && !$("feature-card").matches(":focus-within")) step(1);
+}, FEATURE_SECONDS * 1000);
+
 function emptyState(message, buttons) {
   return el("div", {className:"empty"}, el("div", {textContent:message}), el("div", {className:"row"}, ...buttons));
 }
 function button(text, fn) { const b = el("button", {type:"button", textContent:text}); b.onclick = fn; return b; }
 
+// The address records the search and filters, so a filtered view can be shared
+function readLink() {
+  const params = new URLSearchParams(location.hash.slice(1));
+  $("q").value = params.get("q") || "";
+  GROUPS.forEach(([key]) => selected[key] = new Set(params.getAll(key).map(v => v.toLowerCase())));
+}
+function writeLink() {
+  const params = new URLSearchParams();
+  if ($("q").value.trim()) params.set("q", $("q").value.trim());
+  GROUPS.forEach(([key]) => selected[key].forEach(v => params.append(key, v)));
+  const hash = params.toString();
+  try { history.replaceState(null, "", hash ? "#" + hash : location.pathname + location.search); } catch {}
+}
+function copyButton() {
+  const b = button("Copy link to this view", async () => {
+    try { await navigator.clipboard.writeText(location.href); b.textContent = "Link copied"; }
+    catch { b.textContent = "Copy the address from your browser bar"; }
+  });
+  return b;
+}
+
 function render() {
   if (state === "loading") return;
   renderFilters();
+  if (state === "ready") writeLink();
+  renderFeatured();
   const all = shown(), hits = all.filter(p => matches(p));
   const active = GROUPS.flatMap(([key]) => [...selected[key]].map(v => {
     const name = all.flatMap(p => values(p, key)).find(x => x.toLowerCase() === v) || v;
@@ -204,7 +301,7 @@ function render() {
   const filtering = active.length || $("q").value.trim();
   const clear = () => { $("q").value = ""; Object.values(selected).forEach(s => s.clear()); render(); };
   $("status").replaceChildren(el("span", {textContent: all.length ? hits.length + " of " + all.length + " projects" : ""}), ...active,
-    ...(filtering ? [button("Clear filters", clear)] : []));
+    ...(filtering ? [button("Clear filters", clear), copyButton()] : []));
   let body;
   if (hits.length) body = hits.map(card);
   else if (all.length) body = [emptyState("No projects match these filters.", [button("Clear filters", clear)])];
@@ -241,8 +338,10 @@ function load(text) {
     const list = s => [...new Map((s || "").split(/[;,]/).map(x => x.trim()).filter(Boolean).map(x => [x.toLowerCase(), x])).values()];
     return {title:v.title, authors:list(v.authors), degrees:list(v.degrees), keywords:list(v.keywords), advisor:list(v.advisor), year:list(v.year), certificate:list(v.certificate), course:list(v.course), desc:v.description, thumb:v.thumbnail,
       links:Object.fromEntries(TYPES.map(([k]) => [k, v[k]]))};
-  }).filter(p => p.title);
+  }).filter(p => p.title).reverse()
+    .sort((a, b) => (b.year[0] || "").localeCompare(a.year[0] || "", undefined, {numeric:true}));
   state = "ready";
+  readLink();
   render();
 }
 
@@ -254,6 +353,17 @@ function picker() {
 }
 
 $("q").oninput = render;
+window.addEventListener("hashchange", () => { readLink(); render(); });
+$("filter-toggle").onclick = () => {
+  const open = $("filters").classList.toggle("show");
+  $("filter-toggle").textContent = open ? "Hide filters" : "Show filters";
+  $("filter-toggle").setAttribute("aria-expanded", open);
+};
+if (CONTACT_EMAIL) {
+  $("contact").append("Contact: ", el("a", {href:"mailto:" + CONTACT_EMAIL, textContent:CONTACT_EMAIL}));
+  $("contact").hidden = false;
+}
+if (HOW_TO_SUBMIT) { $("submit-info").textContent = "Submit your work: " + HOW_TO_SUBMIT; $("submit-info").hidden = false; }
 fetch("projects.csv", {cache:"no-cache"})
   .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
   .then(load)
