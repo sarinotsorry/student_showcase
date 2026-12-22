@@ -105,7 +105,7 @@ const shown = () => projects;
 
 function matches(p, skip) {
   const q = $("q").value.trim().toLowerCase();
-  const text = [p.title, p.desc, ...arr(p.authors), ...arr(p.degrees), ...arr(p.keywords)].join(" ").toLowerCase();
+  const text = [p.title, p.desc, ...arr(p.authors), ...arr(p.degrees), ...arr(p.keywords), ...arr(p.advisor), ...arr(p.year), ...arr(p.certificate), ...arr(p.course)].join(" ").toLowerCase();
   if (q && !text.includes(q)) return false;
   return GROUPS.every(([key]) => key === skip || !selected[key].size ||
     values(p, key).some(v => selected[key].has(v.toLowerCase())));
