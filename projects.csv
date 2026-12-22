@@ -1,4 +1,4 @@
-﻿title,authors,degrees,keywords,thumbnail,website,document,poster,presentation,advisor,year,certificate,course
-Sample: Urban heat mapping,"Author A, Author B",MPH,"climate, GIS",,https://example.com,,,,,2026,Food Systems,Methods of Analysis for Food Systems and Climate
-Sample: Reading support app,Author C,MS Education,"literacy, design",,,https://example.com,,,,2026,Food Systems,Methods of Analysis for Food Systems and Climate
-WRSI Simulator: Senegal,S. Lucille Blakeley,MA Climate & Society,"crops, model, climate",files/wrsi_senegal_blakeley.png,https://sarinotsorry.github.io/WRSI-Senegal-Demo/,,,,S. Lucille Blakeley,2026,Food Systems,Methods of Analysis for Food Systems and Climate
+﻿title,authors,degrees,keywords,thumbnail,website,document,poster,presentation,advisor,year,certificate,course,descriptions
+Sample: Urban heat mapping,"Author A, Author B",MPH,"climate, GIS",,https://example.com,,,,,2026,Food Systems,Methods of Analysis for Food Systems and Climate,
+Sample: Reading support app,Author C,MS Education,"literacy, design",,,https://example.com,,,,2026,Food Systems,Methods of Analysis for Food Systems and Climate,
+WRSI Simulator: Senegal,S. Lucille Blakeley,MA Climate & Society,"crops, model, climate",files/wrsi_senegal_blakeley.png,https://sarinotsorry.github.io/WRSI-Senegal-Demo/,,,,S. Lucille Blakeley,2026,Food Systems,Methods of Analysis for Food Systems and Climate,An example of using the water requirements stress index for educational purposes. 

@@ -4,20 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Project showcase</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap">
 <style>
 /* layout: title band, then filter rail beside a grid of project thumbnails */
-:root{--bg:#f3f5f4;--card:#ffffff;--ink:#14211f;--muted:#56655f;--line:#d5ddda;--accent:#0b6b5d;--on-accent:#ffffff;--soft:#e1efeb;--danger:#a3321f;
---display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;--body:"Source Sans 3",ui-sans-serif,system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1716;--card:#17211f;--ink:#e7efec;--muted:#9bada7;--line:#2b3a36;--accent:#62c7b3;--on-accent:#08201b;--soft:#1d332e;--danger:#f08d7a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1716;--card:#17211f;--ink:#e7efec;--muted:#9bada7;--line:#2b3a36;--accent:#62c7b3;--on-accent:#08201b;--soft:#1d332e;--danger:#f08d7a;color-scheme:dark}
+:root{--bg:#ffffff;--card:#ffffff;--ink:#0b1f44;--muted:#0b1f44;--line:#cfe6f7;--accent:#0b1f44;--on-accent:#ffffff;--soft:#e6f3fc;color-scheme:light;
+--display:"Libre Baskerville",Georgia,serif;--body:"Source Sans 3",ui-sans-serif,system-ui,sans-serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body)}
 .wrap{max-width:1120px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
-h1{font-size:clamp(2rem,6vw,3.2rem);font-weight:800;letter-spacing:-.02em}
+h1{font-size:clamp(2rem,6vw,3.2rem);font-weight:700;letter-spacing:-.01em}
 header{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;padding-bottom:20px;border-bottom:3px solid var(--ink)}
 header p{margin:8px 0 0;color:var(--muted);max-width:56ch}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -44,7 +42,7 @@ a.open:hover{background:var(--soft)}
 a.open:focus-visible{outline-offset:-3px}
 .thumb{aspect-ratio:4/3;background:var(--soft);display:grid;place-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
 .thumb img{width:100%;height:100%;object-fit:cover}
-.thumb span{font:800 3rem var(--display);color:var(--accent)}
+.thumb span{font:700 3rem var(--display);color:var(--accent)}
 .info{padding:12px 14px 0}
 article h3{font-size:1.15rem}
 .by{margin:4px 0 0;color:var(--muted);font-size:15px}
@@ -62,16 +60,39 @@ form small{font-weight:400;color:var(--muted)}
 .error{color:var(--danger);margin:0}
 .link{background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;font-weight:400}
 @media (max-width:720px){.layout{grid-template-columns:minmax(0,1fr);gap:20px}}
+
+/* gallery look */
+.wrap{max-width:1280px;padding-block:40px 72px}
+header{display:block;border:0;padding:0;background:var(--soft)}
+/* optional photo: add files/banner.jpg; the pale wash keeps the text readable */
+.banner{background:linear-gradient(rgba(230,243,252,.82),rgba(230,243,252,.82)),url("files/banner.jpg") center/cover}
+.banner-in{max-width:1280px;margin:0 auto;padding-block:64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.logo{display:block;max-height:56px;margin-bottom:20px}
+header p{max-width:62ch;font-size:1.1rem}
+.layout{margin-top:0;grid-template-columns:230px minmax(0,1fr);gap:48px}
+#list{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:32px}
+article{border-radius:14px;transition:transform .18s,box-shadow .18s}
+article:hover,article:focus-within{transform:translateY(-4px);box-shadow:0 14px 30px rgba(11,31,68,.14)}
+.thumb{border:0}
+.info{padding:18px 20px 0}
+article h3{font-size:1.25rem}
+.more{padding:0 20px 20px}
+.desc{margin:10px 0 0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+@media (prefers-reduced-motion:reduce){article{transition:none}article:hover,article:focus-within{transform:none}}
+@media (max-width:720px){.layout{grid-template-columns:minmax(0,1fr);gap:24px}.banner-in{padding-block:40px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <div>
+<header class="banner">
+  <div class="banner-in">
+    <!-- optional logo: add files/logo.png -->
+    <img class="logo" src="files/logo.png" alt="Columbia Climate School" onerror="this.remove()">
     <h1>Project showcase</h1>
     <p>These projects are a collection of work and research students affiliated with the Columbia Climate School. The projects themselves can be searched by author, degree affiliation, keywords, advisor, year, certificate affiliation, or course. </p>
   </div>
 </header>
+<div class="wrap">
+
 <div class="layout">
   <aside aria-label="Filters">
     <input id="q" type="search" placeholder="Search projects" aria-label="Search projects">
@@ -86,7 +107,7 @@ form small{font-weight:400;color:var(--muted)}
 
 <script>
 const TYPES = [["website","Website"],["document","Document"],["poster","Poster"],["presentation","Presentation"]];
-const GROUPS = [["keywords","Keywords"],["degrees","Degree affiliation"],["authors","Author"],["advisor","Advisor"],["year","Year"],["certificate","Certificate"],["course","Course"]];
+const GROUPS = [["keywords","Keywords"],["degrees","Degree affiliation"],["authors","Author"],["types","Material type"],["advisor","Advisor"],["year","Year"],["certificate","Certificate"],["course","Course"]];
 const $ = id => document.getElementById(id);
 const selected = Object.fromEntries(GROUPS.map(g => [g[0], new Set()]));
 let projects = [], state = "loading";
@@ -127,7 +148,7 @@ function renderFilters() {
       input.onchange = () => { input.checked ? selected[key].add(low) : selected[key].delete(low); render(); };
       return el("label", null, input, name, el("span", {textContent:count}));
     });
-    const d = el("details", {open: first ? key !== "types" : open.has(key)},
+    const d = el("details", {open: first ? key === "keywords" || key === "degrees" : open.has(key)},
       el("summary", {textContent:label}),
       el("div", {className:"opts"}, ...(opts.length ? opts : [el("span", {textContent:"Nothing to filter yet"})])));
     d.dataset.key = key;
@@ -148,11 +169,12 @@ function card(p) {
   const title = String(p.title || "Untitled");
   const initials = title.split(/\s+/).slice(0, 2).map(w => w[0] || "").join("").toUpperCase();
   const thumb = el("div", {className:"thumb"}, safeUrl(p.thumb)
-    ? el("img", {src:p.thumb, alt:"", loading:"lazy"})
+    ? el("img", {src:p.thumb, alt:"", loading:"lazy", onerror() { this.replaceWith(el("span", {textContent:initials, ariaHidden:"true"})); }})
     : el("span", {textContent:initials, ariaHidden:"true"}));
   const info = el("div", {className:"info"},
     el("h3", {textContent:title}),
-    by && el("p", {className:"by", textContent:by}));
+    by && el("p", {className:"by", textContent:by}),
+    p.desc && el("p", {className:"desc", textContent:p.desc}));
   const main = have.length ? link(have[0], {className:"open", title:"Open " + have[0][1].toLowerCase()}, thumb, info)
     : el("div", {className:"open"}, thumb, info);
   return el("article", null, main,
@@ -213,7 +235,7 @@ function load(text) {
   projects = rows.map(r => {
     const v = Object.fromEntries(names.map((n, i) => [n, (r[i] || "").trim()]));
     const list = s => [...new Map((s || "").split(/[;,]/).map(x => x.trim()).filter(Boolean).map(x => [x.toLowerCase(), x])).values()];
-    return {title:v.title, authors:list(v.authors), degrees:list(v.degrees), keywords:list(v.keywords), advisor:list(v.advisor), year:list(v.year), certificate:list(v.certificate), course:list(v.course), thumb:v.thumbnail,
+    return {title:v.title, authors:list(v.authors), degrees:list(v.degrees), keywords:list(v.keywords), advisor:list(v.advisor), year:list(v.year), certificate:list(v.certificate), course:list(v.course), desc:v.description, thumb:v.thumbnail,
       links:Object.fromEntries(TYPES.map(([k]) => [k, v[k]]))};
   }).filter(p => p.title);
   state = "ready";
