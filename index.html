@@ -69,7 +69,7 @@ form small{font-weight:400;color:var(--muted)}
 <header>
   <div>
     <h1>Project showcase</h1>
-    <p>Browse websites, documents, posters and presentations by keyword, degree affiliation or author.</p>
+    <p>These projects are a collection of work and research students affiliated with the Columbia Climate School. The projects themselves can be searched by author, degree affiliation, keywords, advisor, year, certificate affiliation, or course. </p>
   </div>
 </header>
 <div class="layout">
@@ -86,7 +86,7 @@ form small{font-weight:400;color:var(--muted)}
 
 <script>
 const TYPES = [["website","Website"],["document","Document"],["poster","Poster"],["presentation","Presentation"]];
-const GROUPS = [["keywords","Keywords"],["degrees","Degree affiliation"],["authors","Author"],["types","Material type"]];
+const GROUPS = [["keywords","Keywords"],["degrees","Degree affiliation"],["authors","Author"],["types","Material type"],["advisor","Advisor"],["year","Year"],["certificate","Certificate"],["course","Course"]];
 const $ = id => document.getElementById(id);
 const selected = Object.fromEntries(GROUPS.map(g => [g[0], new Set()]));
 let projects = [], state = "loading";
